@@ -1,0 +1,1 @@
+import type { CapacitorConfig } from '@capacitor/cli'; const config: CapacitorConfig = { appId:'id.zya.ai', appName:'Zya AI', webDir:'dist' }; export default config;
