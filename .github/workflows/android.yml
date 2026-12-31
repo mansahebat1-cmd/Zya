@@ -25,6 +25,18 @@ jobs:
         run: npx cap add android
       - name: Sync Android
         run: npx cap sync android
+      - name: Allow local Ollama HTTP connection on Android
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          manifest = Path('android/app/src/main/AndroidManifest.xml')
+          text = manifest.read_text()
+          if 'android:usesCleartextTraffic=' not in text:
+              text = text.replace('<application', '<application android:usesCleartextTraffic="true"', 1)
+          manifest.write_text(text)
+          if 'android:usesCleartextTraffic="true"' not in text:
+              raise SystemExit('Failed to enable local HTTP traffic for Ollama')
+          PY
       - name: Assemble debug APK
         working-directory: android
         run: chmod +x gradlew && ./gradlew assembleDebug
